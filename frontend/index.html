@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather + Feedback App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #0288d1;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #026fa1;
+        }
+
+        .weather-box, .feedback-box {
+            background-color: #fff;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .weather-box p {
+            margin: 5px 0;
+        }
+
+        .feedback-list {
+            background-color: #fff;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .feedback-item {
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body ng-app="app" ng-controller="MainController">
+
+<h2>Weather Dashboard</h2>
+<div class="weather-box">
+    <input type="text" ng-model="city" placeholder="Enter city">
+    <button ng-click="getWeather()">Get Weather</button>
+
+    <div ng-if="weather">
+        <h3>{{weather.name}} - {{weather.sys.country}}</h3>
+        <p>Temperature: {{weather.main.temp}} °C</p>
+        <p>Humidity: {{weather.main.humidity}} %</p>
+        <p>Condition: {{weather.weather[0].main}}</p>
+    </div>
+</div>
+
+<h2>Feedback Form</h2>
+<div class="feedback-box">
+    <input type="text" ng-model="feedbackName" placeholder="Your Name"><br>
+    <textarea ng-model="feedbackText" placeholder="Your Feedback"></textarea><br>
+    <button ng-click="submitFeedback()">Submit Feedback</button>
+</div>
+
+<h3>All Feedback</h3>
+<div class="feedback-list">
+    <div class="feedback-item" ng-repeat="f in allFeedback">
+        <strong>{{f.name}}:</strong> {{f.feedback}}
+    </div>
+</div>
+
+<!-- Scripts: AngularJS first, then app.js -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
